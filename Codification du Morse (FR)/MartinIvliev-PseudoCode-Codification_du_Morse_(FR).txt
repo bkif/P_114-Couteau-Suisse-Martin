@@ -1,0 +1,14 @@
+affichage_menu
+string mot
+int compteur
+    demande_phrase_ou_mot
+        pour chaque lettre dans mot
+        si la lettre est dans ("A" "B" "C"...) alors
+            compteur+1
+            ecrire la lettre
+        si compteur = la longueur du mot
+            fin
+        si erreur
+            fin
+    retourner fonction
+fin fonction

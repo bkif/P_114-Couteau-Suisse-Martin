@@ -1,0 +1,15 @@
+C:\Users\pm00buq\Documents\GitHub\P_114-Couteau-Suisse-Martin\P_114_Couteau_Suisse_Martin\bin\Debug\net8.0\P_114_Couteau_Suisse_Martin.exe
+C:\Users\pm00buq\Documents\GitHub\P_114-Couteau-Suisse-Martin\P_114_Couteau_Suisse_Martin\bin\Debug\net8.0\P_114_Couteau_Suisse_Martin.deps.json
+C:\Users\pm00buq\Documents\GitHub\P_114-Couteau-Suisse-Martin\P_114_Couteau_Suisse_Martin\bin\Debug\net8.0\P_114_Couteau_Suisse_Martin.runtimeconfig.json
+C:\Users\pm00buq\Documents\GitHub\P_114-Couteau-Suisse-Martin\P_114_Couteau_Suisse_Martin\bin\Debug\net8.0\P_114_Couteau_Suisse_Martin.dll
+C:\Users\pm00buq\Documents\GitHub\P_114-Couteau-Suisse-Martin\P_114_Couteau_Suisse_Martin\bin\Debug\net8.0\P_114_Couteau_Suisse_Martin.pdb
+C:\Users\pm00buq\Documents\GitHub\P_114-Couteau-Suisse-Martin\P_114_Couteau_Suisse_Martin\obj\Debug\net8.0\P_114_Couteau_Suisse_Martin.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\pm00buq\Documents\GitHub\P_114-Couteau-Suisse-Martin\P_114_Couteau_Suisse_Martin\obj\Debug\net8.0\P_114_Couteau_Suisse_Martin.AssemblyInfoInputs.cache
+C:\Users\pm00buq\Documents\GitHub\P_114-Couteau-Suisse-Martin\P_114_Couteau_Suisse_Martin\obj\Debug\net8.0\P_114_Couteau_Suisse_Martin.AssemblyInfo.cs
+C:\Users\pm00buq\Documents\GitHub\P_114-Couteau-Suisse-Martin\P_114_Couteau_Suisse_Martin\obj\Debug\net8.0\P_114_Couteau_Suisse_Martin.csproj.CoreCompileInputs.cache
+C:\Users\pm00buq\Documents\GitHub\P_114-Couteau-Suisse-Martin\P_114_Couteau_Suisse_Martin\obj\Debug\net8.0\P_114_Couteau_Suisse_Martin.sourcelink.json
+C:\Users\pm00buq\Documents\GitHub\P_114-Couteau-Suisse-Martin\P_114_Couteau_Suisse_Martin\obj\Debug\net8.0\P_114_Couteau_Suisse_Martin.dll
+C:\Users\pm00buq\Documents\GitHub\P_114-Couteau-Suisse-Martin\P_114_Couteau_Suisse_Martin\obj\Debug\net8.0\refint\P_114_Couteau_Suisse_Martin.dll
+C:\Users\pm00buq\Documents\GitHub\P_114-Couteau-Suisse-Martin\P_114_Couteau_Suisse_Martin\obj\Debug\net8.0\P_114_Couteau_Suisse_Martin.pdb
+C:\Users\pm00buq\Documents\GitHub\P_114-Couteau-Suisse-Martin\P_114_Couteau_Suisse_Martin\obj\Debug\net8.0\P_114_Couteau_Suisse_Martin.genruntimeconfig.cache
+C:\Users\pm00buq\Documents\GitHub\P_114-Couteau-Suisse-Martin\P_114_Couteau_Suisse_Martin\obj\Debug\net8.0\ref\P_114_Couteau_Suisse_Martin.dll
