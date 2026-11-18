@@ -1,158 +1,28 @@
-﻿using System.Diagnostics;
-
-Console.WriteLine("Hello, World!");
-string mot = Console.ReadLine().ToLower();
-
-foreach (char i in mot)
+using System.Diagnostics;
+string mot = Console.ReadLine().ToUpper();
+Dictionary<char, string> morse = new Dictionary<char, string>()
 {
-    if (i == 'a')
+    {'A', ".-" },   {'N', "-." },   {'0', "----" },
+    {'B', "-..." }, {'O', "---" },  {'1', ".---" },
+    {'C', "-.-." }, {'P', ".--." }, {'2', "..---" },
+    {'D', "-.." },  {'R', ".-." },  {'3', "...--"},
+    {'E', "." },    {'S', "..." },  {'4', "....-" },
+    {'F', "..-." }, {'T', "-" },    {'5', "...." },
+    {'G', "--." },  {'U', "..-" },  {'6', "-...." },
+    {'H', "...." }, {'V', "...-" }, {'7', "--..." },
+    {'I', ".." },   {'W', ".--" },  {'8', "---.." },
+    {'K', "-.-" },  {'X', ".--" },  {'9', "----." },
+    {'L', ".-.." }, {'Y', "-.--" }, {' ',"/" },
+    {'M', "--" },   {'Z', "--.." },
+};
+foreach (char c in mot)
+{
+    if (morse.ContainsKey(c))
     {
-        Console.Write(".-");
+        Console.Write(morse[c] + " ");
     }
-    if (i == 'b')
+    else
     {
-        Console.Write("-...");
+        Console.Write("erreur");
     }
-    if (i == 'c')
-    {
-        Console.Write("-.-.");
-    }
-    if (i == 'd')
-    {
-        Console.Write("-..");
-    }
-    if (i == 'e')
-    {
-        Console.Write(".");
-    }
-    if (i == 'f')
-    {
-        Console.Write("..-.");
-    }
-    if (i == 'g')
-    {
-        Console.Write("--.");
-    }
-    if (i == 'h')
-    {
-        Console.Write("....");
-    }
-    if (i == 'i')
-    {
-        Console.Write("..");
-    }
-    if (i == 'j')
-    {
-        Console.Write(".---");
-    }
-    if (i == 'k')
-    {
-        Console.Write("-.-");
-    }
-    if (i == 'l')
-    {
-        Console.Write(".-..");
-    }
-    if (i == 'm')
-    {
-        Console.Write("--");
-    }
-    if (i == 'n')
-    {
-        Console.Write("-.");
-    }
-    if (i == 'o')
-    {
-        Console.Write("---");
-    }
-    if (i == 'p')
-    {
-        Console.Write(".--.");
-    }
-    if (i == 'q')
-    {
-        Console.Write("--.-");
-    }
-    if (i == 'r')
-    {
-        Console.Write(".-.");
-    }
-    if (i == 's')
-    {
-        Console.Write("...");
-    }
-    if (i == 't')
-    {
-        Console.Write("-");
-    }
-    if (i == 'u')
-    {
-        Console.Write("..-");
-    }
-    if (i == 'v')
-    {
-        Console.Write("...-");
-    }
-    if (i == 'w')
-    {
-        Console.Write(".--");
-    }
-    if (i == 'x')
-    {
-        Console.Write("-..-");
-    }
-    if (i == 'y')
-    {
-        Console.Write("-.--");
-    }
-    if (i == 'z')
-    {
-        Console.Write("--..");
-    }
-    if (i == '0')
-    {
-        Console.Write("-----");
-    }
-    if (i == '1')
-    {
-        Console.Write(".----");
-    }
-    if (i == '2')
-    {
-        Console.Write("..---");
-    }
-    if (i == '3')
-    {
-        Console.Write("...--");
-    }
-    if (i == '4')
-    {
-        Console.Write("....-");
-    }
-    if (i == '5')
-    {
-        Console.Write(".....");
-    }
-    if (i == '6')
-    {
-        Console.Write("-....");
-    }
-    if (i == '7')
-    {
-        Console.Write("--...");
-    }
-    if (i == '8')
-    {
-        Console.Write("---..");
-    }
-    if (i == '9')
-    {
-        Console.Write("----.");
-    }
-    if (i == ' ')
-    {
-        Console.Write("/");
-    }
-    Console.Beep(300, 300);
-    Console.Beep(500, 100);
 }
