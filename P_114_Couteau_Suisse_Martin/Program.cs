@@ -1,6 +1,6 @@
 ﻿using P_114_Couteau_Suisse_Martin;
-CodificationMorse a = new CodificationMorse();
-ConversionBases b = new ConversionBases();
+CodificationMorse codificationMorse = new CodificationMorse();
+ConversionBases conversionBases = new ConversionBases();
 bool exit = true;
 while (exit)
 {
@@ -11,10 +11,10 @@ while (exit)
     switch (choix)
     {
         case "1":
-            a.traduction();
+            codificationMorse.AskTranslate();
             break;
         case "2":
-            b.conversion();
+            conversionBases.Convert();
             break;
         case "3":
             Console.WriteLine("a");
