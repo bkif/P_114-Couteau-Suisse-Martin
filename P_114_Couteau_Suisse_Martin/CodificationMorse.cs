@@ -33,8 +33,8 @@ namespace P_114_Couteau_Suisse_Martin
             Console.Clear();
             Console.WriteLine("=== Convertisseur de texte en code Morse ===");
             Console.WriteLine("\n1 => Mode Normal (afficher la conversion (-...)");
-            Console.WriteLine("\n2 => Mode DEBUG (afficher le détail de la conversion lettre par lettre (ex. B -> -...)");
-            Console.WriteLine("3 => Décodage inverse : reconvertir du Morse vers du texte");
+            Console.WriteLine("2 => Mode DEBUG (afficher le détail de la conversion lettre par lettre (ex. B -> -...)");
+            Console.WriteLine("3 => Décodage inverse : reconvertir du Morse vers du texte (en construction)");
             Console.Write("Votre choix : ");
             string TranslateChoice = Console.ReadLine();
             switch (TranslateChoice)
@@ -53,7 +53,7 @@ namespace P_114_Couteau_Suisse_Martin
             }
         }
         /// <summary>
-        /// 
+        /// Méthode qui traduit le code morse normalement et qui retourne la traduction
         /// </summary>
         public void NormalTranslate()
         {
@@ -72,7 +72,7 @@ namespace P_114_Couteau_Suisse_Martin
             return;
         }
         /// <summary>
-        /// 
+        /// Méthode qui appel le ModeDebug qui ecrit la lettre et qui met le code morse à coter (ex: A =>.-)
         /// </summary>
         public void ModeDebug()
         {
@@ -92,7 +92,7 @@ namespace P_114_Couteau_Suisse_Martin
             return;
         }
         /// <summary>
-        /// 
+        /// Methode qui verifie le char
         /// </summary>
         /// <param name="WordChar"></param>
         /// <param name="Dictionary"></param>
