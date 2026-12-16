@@ -1,4 +1,9 @@
-﻿using System;
+﻿///ETML 
+///Auteur : Martin Ivliev
+///Date : 16.12.2026
+///Description : Methodes qui permet de codifier du texte en code morse
+///
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.Cryptography.X509Certificates;
@@ -25,7 +30,10 @@ namespace P_114_Couteau_Suisse_Martin
             {'M', "--"   },  {'Z', "--.." },
             };
         /// <summary>
-        /// Traduit un string en code morse, char par char (- ou .) et ensuite reproduit le bruit en question (du - ou .)
+        /// Demande a l'utilisateur le mode
+        /// 1 = Mode normal
+        /// 2 = Mode Debug
+        /// 3 = Mode de décodage inverse
         /// </summary>
         public void AskTranslate()
         {
@@ -55,41 +63,44 @@ namespace P_114_Couteau_Suisse_Martin
         /// <summary>
         /// Méthode qui traduit le code morse normalement et qui retourne la traduction
         /// </summary>
-        public void NormalTranslate()
+        public string NormalTranslate()
         {
-            Clear();
-            Write("\nMode : Normal");
-            Write("\nEntrez un mot ou une phrase (sans accents, lettres A-Z) :");
-            Write("Veuillez entrer la phrase que vous voulez traduire en code morse");
+            Console.Clear();
+
+            Console.Write("\nMode : Normal");
+            Console.Write("\nEntrez un mot ou une phrase (sans accents, lettres A-Z) :");
+            Console.Write("Veuillez entrer la phrase que vous voulez traduire en code morse");
+
             string word = Console.ReadLine().ToUpper();
-            Write("Résultat en Morse:");
+            Console.Write("Résultat en Morse:");
             foreach (char WordChar in word)
             {
                 CheckChar(WordChar, MorseDictionary);
             }
-            Write("\n=> Exporter le résultat dans un fichier texte : 1");
-            ///W.I.P exportation dans un fichier text
-            return;
+            Console.Write("\n=> Exporter le résultat dans un fichier texte : 1");
+            return word;
         }
         /// <summary>
         /// Méthode qui appel le ModeDebug qui ecrit la lettre et qui met le code morse à coter (ex: A =>.-)
         /// </summary>
-        public void ModeDebug()
+        public string ModeDebug()
         {
-            Clear();
-            Write("\nMode : Debug");
-            Write("\nEntrez un mot ou une phrase (sans accents, lettres A-Z) :");
-            Write("Veuillez entrer la phrase que vous voulez traduire en code morse");
+            Console.Clear();
+
+            Console.Write("\nMode : Debug");
+            Console.Write("\nEntrez un mot ou une phrase (sans accents, lettres A-Z) :");
+            Console.Write("Veuillez entrer la phrase que vous voulez traduire en code morse");
+
             string word = Console.ReadLine().ToUpper();
-            Write("Résultat en Morse:");
+            Console.Write("Résultat en Morse:");
+
             foreach (char WordChar in word)
             {
                 Console.Write($"{WordChar} => ");
                 CheckChar(WordChar, MorseDictionary);
             }
-            Write("\n=> Exporter le résultat dans un fichier texte : 1");
-            ///W.I.P exportation dans un fichier text
-            return;
+            Console.Write("\n=> Exporter le résultat dans un fichier texte : 1");
+            return word;
         }
         /// <summary>
         /// Methode qui verifie le char
@@ -100,7 +111,7 @@ namespace P_114_Couteau_Suisse_Martin
         {
                 if (Dictionary.ContainsKey(WordChar))
                 {
-                Console.Write(Dictionary[WordChar]);
+                Console.WriteLine(Dictionary[WordChar]);
                 }
             return;
         }
@@ -110,14 +121,6 @@ namespace P_114_Couteau_Suisse_Martin
             {
                 Console.ForegroundColor = ConsoleColor.Red;
             }
-        }
-        public void Write(string text)
-        {
-            Console.WriteLine(text);
-        }
-        public void Clear()
-        {
-            Console.Clear();
         }
         public void InverseTranslate()
         {

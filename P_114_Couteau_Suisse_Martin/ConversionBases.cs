@@ -1,4 +1,9 @@
-﻿using System;
+﻿///ETML 
+///Auteur : Martin Ivliev
+///Date : 16.12.2026
+///Description : Methodes qui permet de convertire un nombre en une base dans un autre nombre en une base différente
+///
+using System;
 using System.Reflection.Metadata.Ecma335;
 using System.Runtime.ConstrainedExecution;
 using System.Security.Cryptography.X509Certificates;
@@ -12,16 +17,16 @@ namespace P_114_Couteau_Suisse_Martin
                                                 "1 : Décimal > Binaire (fonctionne)\n" +
                                                 "2 : Binaire > Décimal (fonctionne)\n" +
                                                 "3 : Binaire > Octal (fonctionne)\n" +
-                                                "4 : Octal > Binaire (fonctionne)" +
-                                                "5 : Decimal > Ternaire (fonctionne)" +
-                                                "6 : Ternaire > Decimal (fonctionne)";
+                                                "4 : Octal > Binaire (fonctionne)\n" +
+                                                "5 : Decimal > Ternaire (fonctionne)\n" +
+                                                "6 : Ternaire > Decimal (fonctionne)\n";
         /// <summary>
         /// Retourne le input de la personne en question
         /// </summary>
         /// <returns></returns>
-        protected private static string input()
+        static string input()
         { 
-            return Console.ReadLine()!; 
+            return Console.ReadLine(); 
         }
 
         /// <summary>
@@ -45,7 +50,6 @@ namespace P_114_Couteau_Suisse_Martin
                 case 3:
                     Console.Write("Entrez un nombre binaire : ");
                     Console.WriteLine($"Résultat : {ConvertBinaryToOctal(input())}");
-
                     break;
                 case 4:
                     Console.Write("Entrez un nombre octal : ");
@@ -99,7 +103,7 @@ namespace P_114_Couteau_Suisse_Martin
             return "";
         }
         /// <summary>
-        /// 
+        /// Méthode qui converti un nombre binaire en un nombre décimal
         /// </summary>
         /// <param name="input"></param>
         /// <returns></returns>
@@ -138,7 +142,7 @@ namespace P_114_Couteau_Suisse_Martin
         }
 
         /// <summary>
-        /// 
+        /// Méthode qui convertir un nombre octal en un nombre binaire
         /// </summary>
         /// <param name="input"></param>
         /// <returns></returns>
@@ -164,7 +168,7 @@ namespace P_114_Couteau_Suisse_Martin
         }
 
         /// <summary>
-        /// 
+        /// Méthode qui convertit un nombre décimal en un nombre trynaire
         /// </summary>
         /// <param name="input"></param>
         /// <returns></returns>

@@ -1,13 +1,22 @@
-﻿using P_114_Couteau_Suisse_Martin;
+﻿///ETML 
+///Auteur : Martin Ivliev
+///Date : 16.12.2026
+///Description : Methodes qui permet de encoder ou décoder du texte et le sauvegarder dans un fichier txt
+///
+using P_114_Couteau_Suisse_Martin;
+
 CodificationMorse codificationMorse = new CodificationMorse();
 ConversionBases conversionBases = new ConversionBases();
+Steganographie steganographie = new Steganographie();
+
 bool exit = true;
+
 while (exit)
 {
-    Menu.ShowMenu();
-    Menu.ShowOptions();
-    Menu.AskQuestion();
-    string? choix = Console.ReadLine();
+    Menu.ShowMenu(); //Affiche le menu
+    Menu.ShowOptions(); //Affiche les options disponibles
+    Menu.AskQuestion(); //Demande a l'utilisateur de choisir entre les 3 modes différents.
+    string choix = Console.ReadLine();
     switch (choix)
     {
         case "1":
@@ -17,7 +26,7 @@ while (exit)
             conversionBases.Convert();
             break;
         case "3":
-            Console.WriteLine("a");
+            steganographie.Convert();
             break;
         case "4":
             exit = false;
