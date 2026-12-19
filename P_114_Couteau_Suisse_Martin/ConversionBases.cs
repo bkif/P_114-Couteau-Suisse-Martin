@@ -14,18 +14,18 @@ namespace P_114_Couteau_Suisse_Martin
     internal class ConversionBases
     {
         private static string CONVERSION_MENU = "=== Convertisseur de bases ===\n" +
-                                                "1 : Décimal > Binaire (fonctionne)\n" +
-                                                "2 : Binaire > Décimal (fonctionne)\n" +
-                                                "3 : Binaire > Octal (fonctionne)\n" +
-                                                "4 : Octal > Binaire (fonctionne)\n" +
-                                                "5 : Decimal > Ternaire (fonctionne)\n" +
-                                                "6 : Ternaire > Decimal (fonctionne)\n";
+                                                "1 : Décimal > Binaire \n" +
+                                                "2 : Binaire > Décimal \n" +
+                                                "3 : Binaire > Octal \n" +
+                                                "4 : Octal > Binaire \n" +
+                                                "5 : Decimal > Ternaire \n" +
+                                                "6 : Ternaire > Decimal \n";
         /// <summary>
         /// Retourne le input de la personne en question
         /// </summary>
         /// <returns></returns>
         static string input()
-        { 
+        {
             return Console.ReadLine(); 
         }
 
@@ -36,6 +36,7 @@ namespace P_114_Couteau_Suisse_Martin
         {
             Console.Clear();
             Console.WriteLine(CONVERSION_MENU);
+            Console.Write("Veuillez entrer votre choix : ");
 
             switch (int.Parse(input()))
             {
@@ -68,6 +69,7 @@ namespace P_114_Couteau_Suisse_Martin
                     break;
             }
         }
+
         /// <summary>
         /// 
         /// </summary>
@@ -174,15 +176,24 @@ namespace P_114_Couteau_Suisse_Martin
         /// <returns></returns>
         public string ConvertDecimalToTrynary(string input)
         {
-            int number = int.Parse(input);
+            if (!int.TryParse(input, out int number))
+            {
+                return "Invalide"; 
+            }
+            if (number == 0)
+            {
+                return "0";
+            }
+            bool isNegative = number < 0;
+            number = Math.Abs(number);
             string trinaire = "";
-            while (number != 0)
+            while (number > 0)
             {
                 int reste = number % 3;
                 trinaire = reste + trinaire;
-                number = number / 3;
+                number /= 3;
             }
-            return trinaire;
+            return isNegative ? "-" + trinaire : trinaire;
         }
 
         /// <summary>
@@ -202,5 +213,3 @@ namespace P_114_Couteau_Suisse_Martin
         }
     }
 }
-
-

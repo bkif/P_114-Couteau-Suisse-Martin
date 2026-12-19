@@ -13,13 +13,14 @@ namespace P_114_Couteau_Suisse_Martin
 {
     public class Menu
     {
-        public static string MENU_TEXT = "\nBonjour\nVeuillez choisir parmi les options";
+        
+        public static string MENU_TEXT = "=== Couteau Suisse – Utilitaires ===";
         public static string OPTIONS =
-            "1: Codification En morse\n" +
-            "2: Conversion Bases\n" +
-            "3: Troisieme option\n" +
+            "1: Convertir du texte en code Morse\n" +
+            "2: Convertir des nombres entre différentes bases (Décimal <> Binaire <> Octal)\n" +
+            "3: Stéganographie\n" +
             "4: Quitter\n";
-        public static string CHOICE_QUESTION = "Veuillez Choisir entre 1 et 4 \nVotre choix:";
+        public static string CHOICE_QUESTION = "Veuillez Choisir entre 1 et 4 \nVotre choix : ";
         /// <summary>
         /// 
         /// </summary>
@@ -39,7 +40,7 @@ namespace P_114_Couteau_Suisse_Martin
         /// </summary>
         public static void AskQuestion()
         {
-            Console.WriteLine(CHOICE_QUESTION);
+            Console.Write(CHOICE_QUESTION);
         }
     }
 }

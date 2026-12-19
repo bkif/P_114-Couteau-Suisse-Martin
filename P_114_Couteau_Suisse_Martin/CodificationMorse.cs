@@ -5,6 +5,7 @@
 ///
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
@@ -14,19 +15,21 @@ namespace P_114_Couteau_Suisse_Martin
 {
     public class CodificationMorse
     {
+        private static string path_ = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
         public static Dictionary<char, string> MorseDictionary = new Dictionary<char, string>()
             {
-            {'A', ".-"   },  {'N', "-."   },  {'0', "----"  },
-            {'B', "-..." },  {'O', "---"  },  {'1', ".---"  },
+            {'A', ".-"   },  {'N', "-."   },  {'0', "-----" },
+            {'B', "-..." },  {'O', "---"  },  {'1', ".----" },
             {'C', "-.-." },  {'P', ".--." },  {'2', "..---" },
-            {'D', "-.."  },  {'R', ".-."  },  {'3', "...--" },
-            {'E', "."    },  {'S', "..."  },  {'4', "....-" },
-            {'F', "..-." },  {'T', "-"    },  {'5', "...."  },
-            {'G', "--."  },  {'U', "..-"  },  {'6', "-...." },
-            {'H', "...." },  {'V', "...-" },  {'7', "--..." },
-            {'I', ".."   },  {'W', ".--"  },  {'8', "---.." },
-            {'K', "-.-"  },  {'X', ".--"  },  {'9', "----." },
-            {'L', ".-.." },  {'Y', "-.--" },  {' ', "/"     },
+            {'D', "-.."  },  {'Q', "--.-" },  {'3', "...--" },
+            {'E', "."    },  {'R', ".-."  },  {'4', "....-" },
+            {'F', "..-." },  {'S', "..."  },  {'5', "....." },
+            {'G', "--."  },  {'T', "-"    },  {'6', "-...." },
+            {'H', "...." },  {'U', "..-"  },  {'7', "--..." },
+            {'I', ".."   },  {'V', "...-" },  {'8', "---.." },
+            {'J', ".---" },  {'W', ".--"  },  {'9', "----." },
+            {'K', "-.-"  },  {'X', "-..-" },  {' ', "/"     },
+            {'L', ".-.." },  {'Y', "-.--" },
             {'M', "--"   },  {'Z', "--.." },
             };
         /// <summary>
@@ -48,7 +51,12 @@ namespace P_114_Couteau_Suisse_Martin
             switch (TranslateChoice)
             {
                 case "1":
-                    NormalTranslate();
+                    Console.Clear();
+                    Console.Write("Mode : Normal");
+                    Console.Write("\nEntrez un mot ou une phrase (sans accents, lettres A-Z) :");
+                    Console.Write("\nVeuillez entrer la phrase que vous voulez traduire en code morse : ");
+                    string input = Console.ReadLine();
+                    NormalTranslate(input);
                     break;
                 case "2":
                     ModeDebug();
@@ -63,22 +71,35 @@ namespace P_114_Couteau_Suisse_Martin
         /// <summary>
         /// Méthode qui traduit le code morse normalement et qui retourne la traduction
         /// </summary>
-        public string NormalTranslate()
+        /// <param name="input"></param>
+        /// <returns></returns>
+        public string NormalTranslate(string input)
         {
-            Console.Clear();
+            string word = input.ToUpper();
+            string morseResult = "";
 
-            Console.Write("\nMode : Normal");
-            Console.Write("\nEntrez un mot ou une phrase (sans accents, lettres A-Z) :");
-            Console.Write("Veuillez entrer la phrase que vous voulez traduire en code morse");
-
-            string word = Console.ReadLine().ToUpper();
-            Console.Write("Résultat en Morse:");
             foreach (char WordChar in word)
             {
-                CheckChar(WordChar, MorseDictionary);
+                if (MorseDictionary.ContainsKey(WordChar))
+                {
+                    morseResult += MorseDictionary[WordChar] + " ";
+                }
             }
-            Console.Write("\n=> Exporter le résultat dans un fichier texte : 1");
-            return word;
+
+            Console.WriteLine($"\nRésultat en Morse : {morseResult}");
+            Console.Write("\n=> Exporter le résultat dans un fichier texte (o/n) : ");
+            string choix = Console.ReadLine();
+            if (choix is "O" or "o")
+            {
+                string chemin = Path.Combine(path_, "morse.txt");
+                using (StreamWriter outputFile = new StreamWriter(chemin, false, Encoding.UTF8))
+                {
+                    outputFile.Write(morseResult.Trim());
+                }
+                Console.WriteLine($"Exporté dans : {chemin}");
+            }
+
+            return morseResult.Trim();
         }
         /// <summary>
         /// Méthode qui appel le ModeDebug qui ecrit la lettre et qui met le code morse à coter (ex: A =>.-)
@@ -86,20 +107,19 @@ namespace P_114_Couteau_Suisse_Martin
         public string ModeDebug()
         {
             Console.Clear();
-
             Console.Write("\nMode : Debug");
             Console.Write("\nEntrez un mot ou une phrase (sans accents, lettres A-Z) :");
             Console.Write("Veuillez entrer la phrase que vous voulez traduire en code morse");
 
             string word = Console.ReadLine().ToUpper();
-            Console.Write("Résultat en Morse:");
+            Console.Write("\nRésultat en Morse : ");
 
             foreach (char WordChar in word)
             {
                 Console.Write($"{WordChar} => ");
                 CheckChar(WordChar, MorseDictionary);
             }
-            Console.Write("\n=> Exporter le résultat dans un fichier texte : 1");
+            Console.Write("\n=> Exporter le résultat dans un fichier texte : ");
             return word;
         }
         /// <summary>
@@ -109,25 +129,38 @@ namespace P_114_Couteau_Suisse_Martin
         /// <param name="Dictionary"></param>
         public void CheckChar(char WordChar, Dictionary<char, string> Dictionary)
         {
-                if (Dictionary.ContainsKey(WordChar))
+            if (Dictionary.ContainsKey(WordChar))
                 {
-                Console.WriteLine(Dictionary[WordChar]);
-                }
+                Console.Write($"{Dictionary[WordChar]} ");
+            }
             return;
         }
-
         public void ErrorHandler()
         {
             {
                 Console.ForegroundColor = ConsoleColor.Red;
             }
         }
+        /// <summary>
+        /// Methode quiinverse la traduction
+        /// </summary>
         public void InverseTranslate()
         {
-
+            Console.Write("Entrez le code Morse : ");
+            string morseInput = Console.ReadLine();
+            string[] codes = morseInput.Split(' ');
+            foreach (string code in codes)
+            {
+                foreach (var pair in MorseDictionary)
+                {
+                    if (pair.Value == code)
+                    {
+                        Console.Write(pair.Key);
+                        break;
+                    }
+                }
+            }
+            Console.WriteLine();
         }
-      
     }
 }
-
-

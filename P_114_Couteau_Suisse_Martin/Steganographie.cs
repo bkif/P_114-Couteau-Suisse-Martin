@@ -19,7 +19,7 @@ namespace P_114_Couteau_Suisse_Martin
     /// </summary>
     public class Steganographie
     {
-        private static string STEGANOGRAPHIE_MENU = "=== Convertisseur de bases ===\n" +
+        private static string STEGANOGRAPHIE_MENU = "=== Stéganographie ===\n" +
                                                 "1. Encoder (Cacher un message)\r\n" +
                                                 "2. Décoder (Extraire un message caché)" +
                                                 "Veuillez entrer votre choix : \r\n";
@@ -86,7 +86,21 @@ namespace P_114_Couteau_Suisse_Martin
                     Console.WriteLine(Encode(covertText,secret));
                     break;
                 case 2:
-                    Decode();
+                    Console.Clear();
+                    string chemin = Path.Combine(path_, "stegano.txt");
+                    if (!File.Exists(chemin))
+                    {
+                        Console.WriteLine("Erreur : le fichier stegano.txt est introuvable.");
+                        break;
+                    }
+
+                    string contenuFichier;
+                    using (StreamReader reader = new StreamReader(chemin, Encoding.UTF8))
+                    {
+                        contenuFichier = reader.ReadToEnd();
+                    }
+
+                    Console.WriteLine($"Message décodé : {Decode(contenuFichier)}");
                     break;
                 case 3:
                     Console.Write("Entrez un nombre binaire : ");
@@ -108,32 +122,60 @@ namespace P_114_Couteau_Suisse_Martin
         /// <param name="coverText"></param>
         /// <param name="secret"></param>
         /// <returns></returns>
+        private const char SEPARATEUR = '\uFEFF'; // Sépare chaque lettre invisible
+
         public string Encode(string coverText, string secret)
         {
-            string text = "";
-            Console.WriteLine("\nNom du fichier : ");
-            string file = Console.ReadLine();
-            foreach (char WordChar in secret)
+            if (string.IsNullOrEmpty(coverText))
             {
-                CheckChar(WordChar, StegoDictionnary);
-                file += WordChar;
-
+                return "Erreur : le texte porteur ne peut pas être vide.";
             }
 
-            using (StreamWriter outputFile = new StreamWriter(Path.Combine(path_, "stegano.txt")))
+            secret = secret.ToUpper();
+
+            // 1. Construire la suite de caractères invisibles
+            string marqueurs = "";
+            foreach (char c in secret)
             {
-                outputFile.Write(secret);
+                if (c == ' ')
+                {
+                    marqueurs += "\u2060"; // Séparateur de mot
+                }
+                else if (c >= 'A' && c <= 'Z')
+                {
+                    marqueurs += StegoDictionnary[c] + "\u200D"; // Code + séparateur de lettre
+                }
+                else
+                {
+                    return $"Erreur : caractère non valide '{c}' (uniquement A-Z et espace).";
+                }
             }
-            return $"Le fichier {file} a été enregistrée dans {path_}";
-        }
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="stegoText"></param>
-        /// <returns></returns>
-        public int Decode(string stegoText)
-        {
-            return 1;
+
+            // 2. Vérifier que le texte porteur est assez long
+            if (coverText.Length < marqueurs.Length)
+            {
+                return $"Erreur : texte porteur trop court ({coverText.Length} caractères, il en faut au moins {marqueurs.Length}).";
+            }
+
+            // 3. Insérer 1 marqueur invisible après chaque caractère du texte porteur
+            string stegoText = "";
+            for (int i = 0; i < coverText.Length; i++)
+            {
+                stegoText += coverText[i];
+                if (i < marqueurs.Length)
+                {
+                    stegoText += marqueurs[i];
+                }
+            }
+
+            // 4. Sauvegarder dans stegano.txt en UTF-8
+            string chemin = Path.Combine(path_, "stegano.txt");
+            using (StreamWriter outputFile = new StreamWriter(chemin, false, Encoding.UTF8))
+            {
+                outputFile.Write(stegoText);
+            }
+
+            return $"Le texte avec stéganographie a été sauvegardé dans le fichier {chemin}";
         }
         /// <summary>
         /// 
@@ -154,40 +196,54 @@ namespace P_114_Couteau_Suisse_Martin
             return 1;
 
         }
-        public void CheckChar(char WordChar, Dictionary<char, string> Dictionary)
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="stegoText"></param>
+        /// <returns></returns>
+        public string Decode(string stegoText)
         {
-            if (Dictionary.ContainsKey(WordChar))
+            string invisibles = "";
+            foreach (char c in stegoText)
             {
-                using (StreamWriter outputFile = new StreamWriter(Path.Combine(path_, "stegano.txt")))
+                if (c == '\u200B' || c == '\u200C' || c == '\u200D' || c == '\u2060')
                 {
-                    outputFile.Write(Dictionary[WordChar]);
+                    invisibles += c;
                 }
             }
-            return;
-        }
-        public void Decode()
-        {
-            Console.Write("\nNom du fichier : ");
-            string file = Console.ReadLine();
-            string text = "";
-
-            using (StreamReader reader = new StreamReader(Path.Combine(path_, file), Encoding.UTF8))
+            if (invisibles.Length == 0)
             {
-                text = reader.ReadToEnd();
+                return "Erreur : aucun marqueur invisible détecté dans ce texte.";
             }
 
-            Console.WriteLine($"Text : {text}");
+            string result = "";
+            string codeActuel = "";
 
-            string decodedResult = "";
-            foreach (char wordChar in text)
+            foreach (char c in invisibles)
             {
-                CheckChar(wordChar, StegoDictionnary);
-                decodedResult += wordChar;
+                if (c == '\u200B' || c == '\u200C')
+                {
+                    codeActuel += c;
+                }
+                else if (c == '\u200D') // Fin d'une lettre
+                {
+                    foreach (KeyValuePair<char, string> entry in StegoDictionnary)
+                    {
+                        if (entry.Value == codeActuel)
+                        {
+                            result += entry.Key;
+                            break;
+                        }
+                    }
+                    codeActuel = "";
+                }
+                else if (c == '\u2060') 
+                {
+                    result += " ";
+                }
             }
 
-            Console.Write(decodedResult);
+            return result;
         }
-
-
     }
 }
