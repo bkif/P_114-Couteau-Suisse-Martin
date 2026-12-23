@@ -1,6 +1,6 @@
 ﻿///ETML 
 ///Auteur : Martin Ivliev
-///Date : 16.12.2026
+///Date : 23.12.2026
 ///Description : Methodes qui permet de encoder ou décoder du texte et le sauvegarder dans un fichier txt
 ///
 using P_114_Couteau_Suisse_Martin;
@@ -16,8 +16,8 @@ while (exit)
     Menu.ShowMenu(); //Affiche le menu
     Menu.ShowOptions(); //Affiche les options disponibles
     Menu.AskQuestion(); //Demande a l'utilisateur de choisir entre les 3 modes différents.
-    string choix = Console.ReadLine();
-    switch (choix)
+    string choice = Console.ReadLine();
+    switch (choice)
     {
         case "1":
             codificationMorse.AskTranslate();

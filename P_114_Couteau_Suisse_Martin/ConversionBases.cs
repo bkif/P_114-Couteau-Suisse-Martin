@@ -1,215 +1,280 @@
 ﻿///ETML 
 ///Auteur : Martin Ivliev
-///Date : 16.12.2026
-///Description : Methodes qui permet de convertire un nombre en une base dans un autre nombre en une base différente
+///Date : 23.12.2026
+///Description : Méthodes qui permettent de convertir un nombre entre les bases décimale, binaire et octale
 ///
-using System;
-using System.Reflection.Metadata.Ecma335;
-using System.Runtime.ConstrainedExecution;
-using System.Security.Cryptography.X509Certificates;
-using System.Xml.Serialization;
 
 namespace P_114_Couteau_Suisse_Martin
 {
+    /// <summary>
+    /// Gère les conversions entre les bases décimale, binaire et octale
+    /// </summary>
     internal class ConversionBases
     {
-        private static string CONVERSION_MENU = "=== Convertisseur de bases ===\n" +
-                                                "1 : Décimal > Binaire \n" +
-                                                "2 : Binaire > Décimal \n" +
-                                                "3 : Binaire > Octal \n" +
-                                                "4 : Octal > Binaire \n" +
-                                                "5 : Decimal > Ternaire \n" +
-                                                "6 : Ternaire > Decimal \n";
+        private const string CONVERSION_MENU = "=== Convertisseur de bases ===\n" +
+                                                "1 : Décimal > Binaire\n" +
+                                                "2 : Binaire > Décimal\n" +
+                                                "3 : Binaire > Octal\n" +
+                                                "4 : Octal > Binaire\n" +
+                                                "5 : Décimal > Octal\n" +
+                                                "6 : Octal > Décimal\n";
         /// <summary>
-        /// Retourne le input de la personne en question
+        /// Retourne la saisie de l'utilisateur
         /// </summary>
-        /// <returns></returns>
-        static string input()
+        /// <returns>La chaîne saisie</returns>
+        static string GetInput()
         {
-            return Console.ReadLine(); 
+            return Console.ReadLine() ?? "";
         }
 
         /// <summary>
-        /// 
+        /// Affiche le menu de conversion et exécute la conversion choisie
         /// </summary>
         public void Convert()
         {
             Console.Clear();
             Console.WriteLine(CONVERSION_MENU);
-            Console.Write("Veuillez entrer votre choix : ");
 
-            switch (int.Parse(input()))
+            string choice;
+            do
             {
-                case 1:
-                    Console.Write("Entrez un nombre décimal : ");
-                    Console.WriteLine($"Résultat : {ConvertDecimalToBinary(input())}");
+                Console.Write("Veuillez entrer votre choix (entre 1 et 6) : ");
+                choice = GetInput();
+                if (choice != "1" && choice != "2" && choice != "3" && choice != "4" && choice != "5" && choice != "6")
+                {
+                    Console.WriteLine("Option inconnue. Veuillez réessayer (entre 1 et 6).");
+                }
+            } while (choice != "1" && choice != "2" && choice != "3" && choice != "4" && choice != "5" && choice != "6");
+
+            switch (choice)
+            {
+                case "1":
+                    Console.WriteLine($"Résultat : {ConvertDecimalToBinary(ReadDecimal())}");
                     break;
-                case 2:
-                    Console.Write("Entrez un nombre binaire : ");
-                    Console.WriteLine($"Résultat : {ConvertBinaryToDecimal(input())}");
+                case "2":
+                    Console.WriteLine($"Résultat : {ConvertBinaryToDecimal(ReadBinary())}");
                     break;
-                case 3:
-                    Console.Write("Entrez un nombre binaire : ");
-                    Console.WriteLine($"Résultat : {ConvertBinaryToOctal(input())}");
+                case "3":
+                    Console.WriteLine($"Résultat : {ConvertBinaryToOctal(ReadBinary())}");
                     break;
-                case 4:
-                    Console.Write("Entrez un nombre octal : ");
-                    Console.WriteLine($"Résultat : {ConvertOctalToBinary(input())}");
+                case "4":
+                    Console.WriteLine($"Résultat : {ConvertOctalToBinary(ReadOctal())}");
                     break;
-                case 5:
-                    Console.Write("Entrez un nombre décimal : ");
-                    Console.WriteLine($"Résultat : {ConvertDecimalToTrynary(input())}");
+                case "5":
+                    Console.WriteLine($"Résultat : {ConvertDecimalToOctal(ReadDecimal())}");
                     break;
-                case 6:
-                    Console.Write("Entrez un nombre trinaire : ");
-                    Console.WriteLine($"Résultat : {ConvertTrynaryToDecimal(input())}");
-                    break;
-                default:
-                    Console.WriteLine("Option inconnue. Veuillez réesayer (1-6)");
+                case "6":
+                    Console.WriteLine($"Résultat : {ConvertOctalToDecimal(ReadOctal())}");
                     break;
             }
         }
 
         /// <summary>
-        /// 
+        /// Demande un nombre décimal positif valide et redemande tant que la saisie est invalide
         /// </summary>
-        /// <param name="input"></param>
-        /// <returns></returns>
-        public string ConvertDecimalToBinary(string input)
+        /// <returns>Un entier positif valide</returns>
+        private int ReadDecimal()
         {
             int number;
-            bool conversionReussie = int.TryParse(input, out number);
-            if (conversionReussie == true)
+            bool isValid;
+            do
             {
-                char[] binaryArray = new char[8];
-                for (int position = 7; position >= 0; position--)
+                Console.Write("Entrez un nombre décimal positif : ");
+                isValid = int.TryParse(GetInput(), out number) && number >= 0;
+                if (!isValid)
                 {
-                    int reste = number % 2;
-                    if (reste == 0)
-                    {
-                        binaryArray[position] = '0';
-                    }
-                    else
-                    {
-                        binaryArray[position] = '1';
-                    }
-                    number = number / 2;
+                    Console.WriteLine("Entrée invalide. Veuillez entrer un entier positif.");
                 }
-                string binaryValue = new string(binaryArray);
-                return binaryValue;
-            }
-            else
-            {
-                Console.WriteLine("Invalide");
-            }
-            return "";
+            } while (!isValid);
+
+            return number;
         }
+
         /// <summary>
-        /// Méthode qui converti un nombre binaire en un nombre décimal
+        /// Demande un nombre binaire valide donc seulement 0 et 1 et par la suite redemande tant que la saisie est invalide
         /// </summary>
-        /// <param name="input"></param>
-        /// <returns></returns>
+        /// <returns>Une chaine binaire valide</returns>
+        private string ReadBinary()
+        {
+            string input;
+            bool isValid;
+            do
+            {
+                Console.Write("Entrez un nombre binaire (entre 0 et 1) : ");
+                input = GetInput();
+                isValid = input.Length > 0;
+
+                foreach (char c in input)
+                {
+                    if (c != '0' && c != '1')
+                    {
+                        isValid = false;
+                        break;
+                    }
+                }
+
+                if (!isValid)
+                {
+                    Console.WriteLine("Entrée invalide. Un nombre binaire ne contient que des 0 et des 1.");
+                }
+            } while (!isValid);
+
+            return input;
+        }
+
+        /// <summary>
+        /// Demande un nombre octal valide (0 à 7 uniquement) et redemande tant que la saisie est invalide
+        /// </summary>
+        /// <returns>Une chaîne octale valide</returns>
+        private string ReadOctal()
+        {
+            string input;
+            bool isValid;
+            do
+            {
+                Console.Write("Entrez un nombre octal (0 à 7 uniquement) : ");
+                input = GetInput();
+                isValid = input.Length > 0;
+
+                foreach (char c in input)
+                {
+                    if (c < '0' || c > '7')
+                    {
+                        isValid = false;
+                        break;
+                    }
+                }
+
+                if (!isValid)
+                {
+                    Console.WriteLine("Entrée invalide. Un nombre octal ne contient que des chiffres de 0 à 7.");
+                }
+            } while (!isValid);
+
+            return input;
+        }
+
+        /// <summary>
+        /// Convertit un nombre décimal en nombre binaire
+        /// </summary>
+        /// <param name="number">Nombre décimal à convertir</param>
+        /// <returns>Retourne le résultat en binaire</returns>
+        public string ConvertDecimalToBinary(int number)
+        {
+            if (number == 0)
+            {
+                return "0";
+            }
+
+            string binaryValue = "";
+            while (number > 0)
+            {
+                int remainder = number % 2;
+                binaryValue = remainder + binaryValue;
+                number = number / 2;
+            }
+            return binaryValue;
+        }
+
+        /// <summary>
+        /// Convertit un nombre binaire en un nombre décimal
+        /// </summary>
+        /// <param name="input">Nombre binaire à convertir</param>
+        /// <returns>Le résultat en décimal</returns>
         public int ConvertBinaryToDecimal(string input)
         {
             int decimalResult = 0;
-            int puissanceDeDeux = 1;
+            int powerOfTwo = 1;
 
             for (int i = input.Length - 1; i >= 0; i--)
             {
                 if (input[i] == '1')
                 {
-                    decimalResult += puissanceDeDeux;
+                    decimalResult += powerOfTwo;
                 }
-                puissanceDeDeux *= 2;
+                powerOfTwo *= 2;
             }
             return decimalResult;
         }
 
         /// <summary>
-        /// Méthode qui convertir un nombre binaire en un nombre octal
+        /// Convertit un nombre binaire en un nombre octal
         /// </summary>
-        /// <param name="input"> Le paramètre qui prend le chiffre en question a convertir </param>
-        /// <returns></returns>
+        /// <param name="input">Nombre binaire à convertir</param>
+        /// <returns>Le résultat en octal</returns>
         public string ConvertBinaryToOctal(string input)
         {
             int number = ConvertBinaryToDecimal(input);
-            string octal = "";
-            while (number != 0)
+            return ConvertDecimalToOctal(number);
+        }
+
+        /// <summary>
+        /// Convertit un nombre octal en un nombre binaire
+        /// </summary>
+        /// <param name="input">Nombre octal à convertir</param>
+        /// <returns>Retourne le resultat en binaire</returns>
+        public string ConvertOctalToBinary(string input)
+        {
+            string result = "";
+
+            foreach (char c in input)
             {
-                int reste = number % 8;
-                octal = reste + octal;
+                switch (c)
+                {
+                    case '0': result += "000"; break;
+                    case '1': result += "001"; break;
+                    case '2': result += "010"; break;
+                    case '3': result += "011"; break;
+                    case '4': result += "100"; break;
+                    case '5': result += "101"; break;
+                    case '6': result += "110"; break;
+                    case '7': result += "111"; break;
+                }
+            }
+
+            result = result.TrimStart('0');
+            return result == "" ? "0" : result;
+        }
+
+        /// <summary>
+        /// Convertit un nombre décimal positif en nombre octal
+        /// </summary>
+        /// <param name="number">Nombre décimal à convertir</param>
+        /// <returns>Retourne le résultat en octal</returns>
+        public string ConvertDecimalToOctal(int number)
+        {
+            if (number == 0)
+            {
+                return "0";
+            }
+
+            string octal = "";
+            while (number > 0)
+            {
+                int remainder = number % 8;
+                octal = remainder + octal;
                 number = number / 8;
             }
             return octal;
         }
 
         /// <summary>
-        /// Méthode qui convertir un nombre octal en un nombre binaire
+        /// Convertit un nombre octal en nombre décimal
         /// </summary>
-        /// <param name="input"></param>
-        /// <returns></returns>
-        public string ConvertOctalToBinary(string input)
+        /// <param name="input">Nombre octal à convertir</param>
+        /// <returns>Retourne le résultat en décimal</returns>
+        public int ConvertOctalToDecimal(string input)
         {
-            string resultat = "";
+            int result = 0;
+            int powerOfEight = 1;
 
-            foreach (char c in input)
+            for (int i = input.Length - 1; i >= 0; i--)
             {
-                switch (c)
-                {
-                    case '0': resultat += "000"; break;
-                    case '1': resultat += "001"; break;
-                    case '2': resultat += "010"; break;
-                    case '3': resultat += "011"; break;
-                    case '4': resultat += "100"; break;
-                    case '5': resultat += "101"; break;
-                    case '6': resultat += "110"; break;
-                    case '7': resultat += "111"; break;
-                }
+                int digit = input[i] - '0';
+                result += digit * powerOfEight;
+                powerOfEight *= 8;
             }
-            return resultat;
-        }
-
-        /// <summary>
-        /// Méthode qui convertit un nombre décimal en un nombre trynaire
-        /// </summary>
-        /// <param name="input"></param>
-        /// <returns></returns>
-        public string ConvertDecimalToTrynary(string input)
-        {
-            if (!int.TryParse(input, out int number))
-            {
-                return "Invalide"; 
-            }
-            if (number == 0)
-            {
-                return "0";
-            }
-            bool isNegative = number < 0;
-            number = Math.Abs(number);
-            string trinaire = "";
-            while (number > 0)
-            {
-                int reste = number % 3;
-                trinaire = reste + trinaire;
-                number /= 3;
-            }
-            return isNegative ? "-" + trinaire : trinaire;
-        }
-
-        /// <summary>
-        /// Convertit un nombre trinaire en nombre décimal
-        /// </summary>
-        /// <param name="input"></param>
-        /// <returns> Retourne le résultat de la conversion (de trinaire en décimal) </returns>
-        public string ConvertTrynaryToDecimal(string input)
-        {
-            int resultat = 0;
-            foreach (char c in input)
-            {
-                int chiffre = c - '0';
-                resultat = (resultat * 3) + chiffre;
-            }
-            return resultat.ToString();
+            return result;
         }
     }
 }

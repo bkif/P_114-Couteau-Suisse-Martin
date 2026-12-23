@@ -15,7 +15,7 @@ namespace P_114_Couteau_Suisse_Martin
 {
     public class CodificationMorse
     {
-        private static string path_ = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+        private static string _path = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
         public static Dictionary<char, string> MorseDictionary = new Dictionary<char, string>()
             {
             {'A', ".-"   },  {'N', "-."   },  {'0', "-----" },
@@ -40,15 +40,15 @@ namespace P_114_Couteau_Suisse_Martin
         /// </summary>
         public void AskTranslate()
         {
-            
+
             Console.Clear();
             Console.WriteLine("=== Convertisseur de texte en code Morse ===");
             Console.WriteLine("\n1 => Mode Normal (afficher la conversion (-...)");
             Console.WriteLine("2 => Mode DEBUG (afficher le détail de la conversion lettre par lettre (ex. B -> -...)");
             Console.WriteLine("3 => Décodage inverse : reconvertir du Morse vers du texte (en construction)");
             Console.Write("Votre choix : ");
-            string TranslateChoice = Console.ReadLine();
-            switch (TranslateChoice)
+            string translateChoice = Console.ReadLine();
+            switch (translateChoice)
             {
                 case "1":
                     Console.Clear();
@@ -78,25 +78,25 @@ namespace P_114_Couteau_Suisse_Martin
             string word = input.ToUpper();
             string morseResult = "";
 
-            foreach (char WordChar in word)
+            foreach (char wordChar in word)
             {
-                if (MorseDictionary.ContainsKey(WordChar))
+                if (MorseDictionary.ContainsKey(wordChar))
                 {
-                    morseResult += MorseDictionary[WordChar] + " ";
+                    morseResult += MorseDictionary[wordChar] + " ";
                 }
             }
 
             Console.WriteLine($"\nRésultat en Morse : {morseResult}");
             Console.Write("\n=> Exporter le résultat dans un fichier texte (o/n) : ");
-            string choix = Console.ReadLine();
-            if (choix is "O" or "o")
+            string choice = Console.ReadLine();
+            if (choice is "O" or "o")
             {
-                string chemin = Path.Combine(path_, "morse.txt");
-                using (StreamWriter outputFile = new StreamWriter(chemin, false, Encoding.UTF8))
+                string filePath = Path.Combine(_path, "morse.txt");
+                using (StreamWriter outputFile = new StreamWriter(filePath, false, Encoding.UTF8))
                 {
                     outputFile.Write(morseResult.Trim());
                 }
-                Console.WriteLine($"Exporté dans : {chemin}");
+                Console.WriteLine($"Exporté dans : {filePath}");
             }
 
             return morseResult.Trim();
@@ -114,10 +114,10 @@ namespace P_114_Couteau_Suisse_Martin
             string word = Console.ReadLine().ToUpper();
             Console.Write("\nRésultat en Morse : ");
 
-            foreach (char WordChar in word)
+            foreach (char wordChar in word)
             {
-                Console.Write($"{WordChar} => ");
-                CheckChar(WordChar, MorseDictionary);
+                Console.Write($"{wordChar} => ");
+                CheckChar(wordChar, MorseDictionary);
             }
             Console.Write("\n=> Exporter le résultat dans un fichier texte : ");
             return word;
@@ -125,22 +125,17 @@ namespace P_114_Couteau_Suisse_Martin
         /// <summary>
         /// Methode qui verifie le char
         /// </summary>
-        /// <param name="WordChar"></param>
-        /// <param name="Dictionary"></param>
-        public void CheckChar(char WordChar, Dictionary<char, string> Dictionary)
+        /// <param name="wordChar"></param>
+        /// <param name="dictionary"></param>
+        public void CheckChar(char wordChar, Dictionary<char, string> dictionary)
         {
-            if (Dictionary.ContainsKey(WordChar))
-                {
-                Console.Write($"{Dictionary[WordChar]} ");
+            if (dictionary.ContainsKey(wordChar))
+            {
+                Console.Write($"{dictionary[wordChar]} ");
             }
             return;
         }
-        public void ErrorHandler()
-        {
-            {
-                Console.ForegroundColor = ConsoleColor.Red;
-            }
-        }
+
         /// <summary>
         /// Methode quiinverse la traduction
         /// </summary>
@@ -151,7 +146,7 @@ namespace P_114_Couteau_Suisse_Martin
             string[] codes = morseInput.Split(' ');
             foreach (string code in codes)
             {
-                foreach (var pair in MorseDictionary)
+                foreach (KeyValuePair<char, string> pair in MorseDictionary)
                 {
                     if (pair.Value == code)
                     {
